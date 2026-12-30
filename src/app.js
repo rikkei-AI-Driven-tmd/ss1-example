@@ -1,5 +1,9 @@
 import http from 'node:http';
 
+function hasNotStarted(booking, currentTime) {
+  return `${booking.date}T${booking.start}` > currentTime;
+}
+
 // now: hàm trả về thời điểm hiện tại, dạng 'YYYY-MM-DDTHH:MM'
 export function createApp({ now }) {
   const bookings = [];
@@ -31,7 +35,7 @@ export function createApp({ now }) {
     if (req.method === 'POST' && cancel) {
       const booking = bookings.find((b) => b.id === Number(cancel[1]));
       if (!booking) return send(404, { error: 'Không tìm thấy lịch' });
-      if (`${booking.date}T${booking.start}` <= now()) return send(409, { error: 'Chỉ hủy được lịch chưa bắt đầu' });
+      if (!hasNotStarted(booking, now())) return send(409, { error: 'Chỉ hủy được lịch chưa bắt đầu' });
       booking.status = 'Đã hủy';
       return send(200, booking);
     }
