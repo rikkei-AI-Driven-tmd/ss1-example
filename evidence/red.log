@@ -1,0 +1,99 @@
+# Commit: de53d18 (RED)
+$ npm test
+
+
+> demo-dat-phong@0.1.0 test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (105.142ms)
+✔ hai lịch liền kề được nhận (33.311ms)
+✔ Tiêu chí 1: hủy lịch chưa bắt đầu trong cùng ngày trả về 200 và đổi trạng thái thành "Đã hủy" (107.9131ms)
+✔ Tiêu chí 1: hủy lịch ở ngày sau dù giờ nhỏ hơn hiện tại trả về 200 và đổi trạng thái thành "Đã hủy" (30.9788ms)
+✖ Tiêu chí 2: hủy lịch đã qua trong cùng ngày trả về 409 và giữ nguyên trạng thái "Đã đặt" (23.3167ms)
+✖ Tiêu chí 2: hủy lịch ở ngày trước dù giờ lớn hơn hiện tại trả về 409 và giữ nguyên trạng thái "Đã đặt" (21.177ms)
+✖ Tiêu chí 2: hủy lịch đã bắt đầu và đang diễn ra trả về 409 và giữ nguyên trạng thái "Đã đặt" (20.4319ms)
+✖ Tiêu chí 3: hủy lịch bắt đầu đúng thời điểm hiện tại trả về 409 và giữ nguyên trạng thái "Đã đặt" (16.5301ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 4
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 480.8257
+
+✖ failing tests:
+
+test at tests\cancel.test.js:33:1
+✖ Tiêu chí 2: hủy lịch đã qua trong cùng ngày trả về 409 và giữ nguyên trạng thái "Đã đặt" (23.3167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/Desktop/du-an-mau/tests/cancel.test.js:39:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel.test.js:45:1
+✖ Tiêu chí 2: hủy lịch ở ngày trước dù giờ lớn hơn hiện tại trả về 409 và giữ nguyên trạng thái "Đã đặt" (21.177ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/Desktop/du-an-mau/tests/cancel.test.js:51:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel.test.js:57:1
+✖ Tiêu chí 2: hủy lịch đã bắt đầu và đang diễn ra trả về 409 và giữ nguyên trạng thái "Đã đặt" (20.4319ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/Desktop/du-an-mau/tests/cancel.test.js:63:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel.test.js:69:1
+✖ Tiêu chí 3: hủy lịch bắt đầu đúng thời điểm hiện tại trả về 409 và giữ nguyên trạng thái "Đã đặt" (16.5301ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/Desktop/du-an-mau/tests/cancel.test.js:75:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+Exit code: 1

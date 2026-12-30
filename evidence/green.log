@@ -1,0 +1,25 @@
+# Commit: 7fcabd3 (GREEN)
+$ npm test
+
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (110.4907ms)
+✔ hai lịch liền kề được nhận (33.5251ms)
+✔ Tiêu chí 1: hủy lịch chưa bắt đầu trong cùng ngày trả về 200 và đổi trạng thái thành "Đã hủy" (108.3584ms)
+✔ Tiêu chí 1: hủy lịch ở ngày sau dù giờ nhỏ hơn hiện tại trả về 200 và đổi trạng thái thành "Đã hủy" (38.8424ms)
+✔ Tiêu chí 2: hủy lịch đã qua trong cùng ngày trả về 409 và giữ nguyên trạng thái "Đã đặt" (26.4009ms)
+✔ Tiêu chí 2: hủy lịch ở ngày trước dù giờ lớn hơn hiện tại trả về 409 và giữ nguyên trạng thái "Đã đặt" (20.2667ms)
+✔ Tiêu chí 2: hủy lịch đã bắt đầu và đang diễn ra trả về 409 và giữ nguyên trạng thái "Đã đặt" (18.4319ms)
+✔ Tiêu chí 3: hủy lịch bắt đầu đúng thời điểm hiện tại trả về 409 và giữ nguyên trạng thái "Đã đặt" (17.7992ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 503.1541
+
+Exit code: 0
